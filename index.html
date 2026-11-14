@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN Tether 隐私权政策</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.75; color: #1f2328; }
+  h1 { font-size: 1.7em; border-bottom: 1px solid #d0d7de; padding-bottom: 10px; }
+  h2 { font-size: 1.25em; margin-top: 2em; }
+  .meta { color: #656d76; font-size: 0.9em; }
+  ul { padding-left: 1.4em; }
+  li { margin: 0.3em 0; }
+</style>
+</head>
+<body>
+<h1>VPN Tether 隐私权政策</h1>
+<p class="meta">生效日期：2026 年 11 月 14 日　|　应用包名：com.jarvanh.vpntether　|　开发者：Jarvanh（jarvanh18@gmail.com）</p>
+
+<p>VPN Tether（「本应用」）是一款通过 Root 方式将设备已有网络（Wi‑Fi/VPN/蜂窝）以热点形式共享给其他设备的 Android 工具。我们非常重视你的隐私。本政策说明本应用收集、使用与共享哪些数据，以及你的选择。</p>
+
+<h2>一、本应用收集的数据</h2>
+<p>本应用的核心功能（网络共享）<strong>完全在本地运行，我们自有的服务器不收集、不传输、不存储你的任何流量内容或个人数据</strong>。具体而言：</p>
+<ul>
+  <li><strong>本地网络信息</strong>：为在界面上显示代理地址，应用会读取本机网络接口的 IP 地址（如 wlan0/wlan1/tun0）。这些信息仅在本机内存与本地偏好设置中短暂存在，不上传。</li>
+  <li><strong>运行状态</strong>：VPN 是否连接、热点接口名、代理端口等状态仅存储在本机。</li>
+</ul>
+
+<h2>二、第三方服务</h2>
+<p>本应用集成了以下 Google 提供的服务，这些服务受 Google 隐私政策约束：</p>
+<ul>
+  <li><strong>Firebase Analytics（谷歌分析）</strong>：收集匿名的应用使用统计（启动次数、页面浏览、功能使用、设备型号、系统版本、国家/地区等），用于改进应用。你可以在应用「设置」中关闭「分析数据收集」，关闭后 Firebase 采集将被禁用。</li>
+  <li><strong>Firebase Crashlytics（崩溃报告）</strong>：在应用发生崩溃时收集崩溃堆栈、设备型号、系统版本等信息，用于修复缺陷。不包含你的网络流量或个人身份信息。</li>
+  <li><strong>Firebase Cloud Messaging（推送）</strong>：用于接收应用维护通知。设备推送令牌（registration token）保存在 Google 的推送服务中。</li>
+  <li><strong>Firebase Remote Config（远程配置）</strong>：获取应用功能开关等配置参数。</li>
+  <li><strong>AdMob（广告）</strong>：本应用展示横幅广告与开屏广告。在欧洲经济区（EEA）/英国等地，首次请求广告前会通过 Google UMP（用户消息平台）征求你的同意；你可以拒绝个性化广告同意。AdMob 的数据收集和处理遵循 <a href="https://policies.google.com/technologies/partner-sites">Google 合作伙伴网站政策</a>。购买去广告（捐赠版）后不再请求广告。</li>
+  <li><strong>Google Play Billing（应用内购买）</strong>：用于「捐赠/去广告」内购。购买令牌由 Google Play 管理并下发给应用用于本地校验购买有效性；我们不运营自己的支付服务器，不会收到你的支付卡号。</li>
+  <li><strong>Google Play 应用内更新（In-App Updates）</strong>：用于检查与安装应用更新。</li>
+</ul>
+
+<h2>三、本地代理与网络共享</h2>
+<ul>
+  <li>本应用会在本机开启一个 HTTP 代理端口（默认 8000+），供连接到热点的其他设备转发流量。<strong>所有转发的流量直接在你的设备与目标网站之间收发，不经过开发者控制的任何中转服务器</strong>。</li>
+  <li>为防止内网穿透攻击（SSRF），代理会检查目标地址是否为本地/内网/链路本地地址并拒绝转发（企业内网代理场景可在设置中调整）。</li>
+</ul>
+
+<h2>四、Root 权限的使用</h2>
+<p>本应用通过 <code>su</code> 执行 iptables / ip rule 命令以实现网络转发。这些命令只在本机执行，用于设置和清理转发规则；命令输出仅用于故障排查显示，不会上传。</p>
+
+<h2>五、权限说明</h2>
+<ul>
+  <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>：网络共享与状态检测。</li>
+  <li><code>FOREGROUND_SERVICE</code>：保持共享服务运行并显示通知。</li>
+  <li><code>POST_NOTIFICATIONS</code>：显示服务运行与断连通知。</li>
+  <li><code>QUERY_ALL_PACKAGES</code>（受限制权限）：检测已安装的 VPN 应用以避免规则冲突。</li>
+</ul>
+
+<h2>六、数据保留与删除</h2>
+<p>应用本地数据（偏好设置、购买状态缓存）保存在设备上，卸载应用即全部删除。Firebase Analytics/Crashlytics 数据的保留期由 Google 按 <a href="https://firebase.google.com/support/privacy">Firebase 隐私政策</a> 管理。你可以在 Android 系统设置中撤销通知/其他权限。</p>
+
+<h2>七、儿童隐私</h2>
+<p>本应用面向一般用户，不针对 13 岁以下儿童，也不有意收集儿童的个人信息。</p>
+
+<h2>八、政策更新</h2>
+<p>本政策如有重大变更，会在应用更新或本页面更新生效日期。继续使用本应用即表示接受更新后的政策。</p>
+
+<h2>九、联系我们</h2>
+<p>如对本政策或数据处理有疑问，请联系：<strong>jarvanh18@gmail.com</strong>。</p>
+</body>
+</html>
